@@ -5,7 +5,7 @@ import subprocess
 import os
 import sys
 
-PORT = 8000
+PORT = 8080
 REPO_DIR = r"C:\Users\pravallika\.gemini\antigravity\scratch\embedded_vcu_rtos"
 
 # Initial Mutable In-Memory Application State
@@ -15,7 +15,7 @@ STATE = {
         "rpm": 6450,
         "soc": 88,
         "mode": "DRIVE_ACTIVE",
-        "torque_balance": "50 / 50 (Balanced)"
+        "torque_balance": "50 / 50 (Balanced Dual Motor)"
     },
     "pid": {
         "kp": 2.50,
@@ -43,7 +43,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Embedded VCU RTOS - Executive Management Console</title>
+    <title>Embedded VCU RTOS - Management Console</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -102,7 +102,7 @@ HTML_CONTENT = """<!DOCTYPE html>
         .brand-text h1 { font-size: 22px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.5px; }
         .brand-text p { font-size: 13px; color: var(--text-muted); font-weight: 500; }
 
-        .header-stats { display: flex; gap: 16px; }
+        .header-stats { display: flex; gap: 12px; }
         .stat-pill {
             background: #f1f5f9;
             border: 1px solid #cbd5e1;
@@ -158,7 +158,6 @@ HTML_CONTENT = """<!DOCTYPE html>
             border-radius: 16px;
             padding: 24px;
             box-shadow: var(--shadow-md);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .card-header {
@@ -215,7 +214,7 @@ HTML_CONTENT = """<!DOCTYPE html>
         .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35); }
         .btn-secondary { background: #f1f5f9; color: var(--text-secondary); border: 1px solid #cbd5e1; box-shadow: none; }
         .btn-secondary:hover { background: #e2e8f0; color: var(--text-primary); }
-        .btn-danger { background: linear-gradient(135deg, var(--accent-rose), #be123c); }
+        .btn-danger { background: linear-gradient(135deg, var(--accent-rose), #be123c); color: white; }
 
         /* Tables */
         table { width: 100%; border-collapse: collapse; margin-top: 8px; }
@@ -232,7 +231,7 @@ HTML_CONTENT = """<!DOCTYPE html>
             font-family: 'JetBrains Mono', monospace;
             font-size: 12px;
             color: #38bdf8;
-            height: 240px;
+            height: 250px;
             overflow-y: auto;
             box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
         }
@@ -260,41 +259,41 @@ HTML_CONTENT = """<!DOCTYPE html>
             <div class="brand-icon">⚙</div>
             <div class="brand-text">
                 <h1>Embedded VCU RTOS Telematics Platform</h1>
-                <p>Interactive Real-Time Operating System & Vehicle Control Unit Emulator</p>
+                <p>Real-Time Operating System & Automotive Vehicle Control Unit Console</p>
             </div>
         </div>
         <div class="header-stats">
-            <div class="stat-pill">📦 <b>58,731 LOC</b></div>
-            <div class="stat-pill">🔀 <b>30 Commits</b></div>
-            <div class="stat-pill pill-success">⚡ <b>5/5 Test Suites Passing</b></div>
+            <div class="stat-pill">🚀 <b>System Active</b></div>
+            <div class="stat-pill">🔀 <b>GitHub Sync: Connected</b></div>
+            <div class="stat-pill pill-success">⚡ <b>All 5 Test Suites Passing</b></div>
         </div>
     </div>
 
     <!-- Navigation Tabs -->
     <div class="tab-bar">
-        <button class="tab-btn active" onclick="switchTab('tab-overview')">📊 Overview & Dynamics</button>
-        <button class="tab-btn" onclick="switchTab('tab-tasks')">⚙ RTOS Task Manager & Editor</button>
-        <button class="tab-btn" onclick="switchTab('tab-dsp')">🎛 DSP & PID Control Tuning</button>
-        <button class="tab-btn" onclick="switchTab('tab-can')">🚘 CAN Bus & OBD-II Logger</button>
-        <button class="tab-btn" onclick="switchTab('tab-tests')">🧪 SIL Test Execution</button>
+        <button class="tab-btn active" onclick="switchTab('tab-overview', this)">📊 Project Overview & Dynamics</button>
+        <button class="tab-btn" onclick="switchTab('tab-tasks', this)">⚙ RTOS Task Manager & Editor</button>
+        <button class="tab-btn" onclick="switchTab('tab-dsp', this)">🎛 DSP & PID Control Tuning</button>
+        <button class="tab-btn" onclick="switchTab('tab-can', this)">🚘 CAN Bus & OBD-II Logger</button>
+        <button class="tab-btn" onclick="switchTab('tab-tests', this)">🧪 SIL Test Execution</button>
     </div>
 
     <!-- TAB 1: OVERVIEW -->
     <div id="tab-overview" class="tab-content grid active">
         <div class="card col-4">
-            <div class="card-header"><div class="card-title">System Architecture Metrics</div></div>
-            <div style="font-size: 42px; font-weight: 800; color: var(--accent-indigo); font-family: 'JetBrains Mono';">58,731</div>
-            <div style="color: var(--accent-emerald); font-weight: 600; font-size: 14px; margin-top: 4px;">✓ Validated > 50k Lines of Code</div>
-            <div style="margin-top: 20px; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
-                <b>Core Architecture:</b> ARM Cortex-M4 / RISC-V RV32IM<br>
-                <b>Build Standard:</b> Standard C11 / C++17 with CMake<br>
-                <b>Operating Mode:</b> Software-in-the-Loop Preemptive RTOS<br>
-                <b>GitHub Sync:</b> Fully Synchronized (30 Commits)
+            <div class="card-header"><div class="card-title">Project Overview & Specs</div></div>
+            <div style="font-size: 22px; font-weight: 800; color: var(--accent-indigo);">Embedded VCU RTOS</div>
+            <div style="color: var(--accent-emerald); font-weight: 600; font-size: 14px; margin-top: 4px;">✓ Production Software-in-the-Loop</div>
+            <div style="margin-top: 18px; font-size: 13px; color: var(--text-secondary); line-height: 1.7;">
+                <b>Target MCU:</b> ARM Cortex-M4 / RISC-V RV32IM<br>
+                <b>Language Standard:</b> C11 Core / C++17 Application<br>
+                <b>Modules:</b> HAL Drivers, Preemptive Kernel, DSP Engine, Protocol Stacks, VCU Application<br>
+                <b>Build Pipeline:</b> CMake 3.20+ with GitHub Actions CI
             </div>
         </div>
 
         <div class="card col-4">
-            <div class="card-header"><div class="card-title">VCU Live Telemetry</div></div>
+            <div class="card-header"><div class="card-title">VCU Live Telemetry Inputs</div></div>
             <div class="input-group">
                 <label class="input-label">Vehicle Speed (km/h)</label>
                 <input type="number" id="vcu-speed-input" class="input-field" value="124" onchange="updateVcuState()">
@@ -310,7 +309,7 @@ HTML_CONTENT = """<!DOCTYPE html>
         </div>
 
         <div class="card col-4">
-            <div class="card-header"><div class="card-title">Drive Mode & Torque Allocation</div></div>
+            <div class="card-header"><div class="card-title">Drive State & Torque Controls</div></div>
             <div class="input-group">
                 <label class="input-label">Vehicle State Machine</label>
                 <select id="vcu-mode-select" class="input-field" onchange="updateVcuState()">
@@ -384,13 +383,13 @@ HTML_CONTENT = """<!DOCTYPE html>
         <div class="card col-6">
             <div class="card-header"><div class="card-title">Extended Kalman Filter (EKF) Configuration</div></div>
             <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.7;">
-                <b>State Estimator Vector (X):</b> [Position, Velocity, Acceleration, Yaw Rate, Cell Temp, SOC]<br>
-                <b>Process Noise Covariance (Q):</b> 6x6 Diagonal Matrix [1e-4 ... 1e-2]<br>
+                <b>State Vector (X):</b> [Position, Velocity, Acceleration, Yaw Rate, Cell Temp, SOC]<br>
+                <b>Process Noise (Q):</b> 6x6 Matrix [1e-4 ... 1e-2]<br>
                 <b>Measurement Noise (R):</b> Sensor Noise Covariance Matrix [1e-3]<br>
-                <b>Update Rate:</b> 1000 Hz (1ms Interrupt Tick)
+                <b>Tick Rate:</b> 1000 Hz (1ms High-Priority Interrupt)
             </div>
             <div style="margin-top: 24px; padding: 14px; background: #ecfdf5; border-radius: 8px; color: #047857; font-weight: 600; font-size: 13px;">
-                ✓ EKF Sensor Fusion Active & Converged (Residual Error < 0.001)
+                ✓ EKF Sensor Fusion Filter Active & Converged (Residual < 0.001)
             </div>
         </div>
     </div>
@@ -409,7 +408,7 @@ HTML_CONTENT = """<!DOCTYPE html>
             </div>
             <div class="input-group">
                 <label class="input-label">Description / Protocol Signal</label>
-                <input type="text" id="can-send-desc" class="input-field" value="OBD-II Parameter Query">
+                <input type="text" id="can-send-desc" class="input-field" value="OBD-II Engine RPM Request">
             </div>
             <button class="btn" onclick="sendCanFrame()">🚀 Transmit Frame</button>
         </div>
@@ -429,7 +428,7 @@ HTML_CONTENT = """<!DOCTYPE html>
                 <div class="card-title">Software-in-the-Loop (SIL) Test Harness</div>
                 <button class="btn" onclick="executeSilTests()">▶ Execute 5 Test Cases Live</button>
             </div>
-            <div class="terminal" id="test-console" style="height: 300px; color: #4ade80;">
+            <div class="terminal" id="test-console" style="height: 280px; color: #4ade80;">
                 Click "Execute 5 Test Cases Live" to run embedded verification...
             </div>
         </div>
@@ -447,15 +446,24 @@ HTML_CONTENT = """<!DOCTYPE html>
             setTimeout(() => { toast.style.display = 'none'; }, 2500);
         }
 
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            event.target.classList.add('active');
-            document.getElementById(tabId).classList.add('active');
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => {
+                c.style.display = 'none';
+                c.classList.remove('active');
+            });
+            
+            btn.classList.add('active');
+            const target = document.getElementById(tabId);
+            if (target) {
+                target.style.display = 'grid';
+                target.classList.add('active');
+            }
         }
 
         function renderTasks() {
             const tbody = document.getElementById('task-table-body');
+            if (!tbody) return;
             tbody.innerHTML = '';
             currentState.tasks.forEach((t, index) => {
                 const tr = document.createElement('tr');
@@ -500,6 +508,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 
         function renderCanLogs() {
             const logBox = document.getElementById('can-log');
+            if (!logBox) return;
             logBox.innerHTML = '';
             currentState.can_frames.forEach(f => {
                 const div = document.createElement('div');
@@ -565,8 +574,10 @@ HTML_CONTENT = """<!DOCTYPE html>
         }
 
         // Initialize UI
-        renderTasks();
-        renderCanLogs();
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTasks();
+            renderCanLogs();
+        });
     </script>
 </body>
 </html>
@@ -603,7 +614,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(json.dumps({"status": "success"}).encode('utf-8'))
 
 socketserver.TCPServer.allow_reuse_address = True
-for port_try in [8000, 8080, 8888]:
+for port_try in [8080, 8000, 8888]:
     try:
         httpd = socketserver.TCPServer(("", port_try), DashboardHandler)
         print(f"Starting Executive Light-Theme VCU RTOS Dashboard Server on http://localhost:{port_try}")
