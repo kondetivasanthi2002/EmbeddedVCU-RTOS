@@ -32,6 +32,10 @@ set(ALL_LIB_SOURCES
 
 add_library(vcu_rtos_core STATIC ${ALL_LIB_SOURCES})
 
+# Executable Main Target
+add_executable(embedded_vcu_rtos src/main.c)
+target_link_libraries(embedded_vcu_rtos vcu_rtos_core)
+
 # Test Executables
 add_executable(test_hal_peripherals tests/test_hal_peripherals.c)
 target_link_libraries(test_hal_peripherals vcu_rtos_core)
