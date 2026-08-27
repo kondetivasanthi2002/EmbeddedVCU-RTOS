@@ -1,0 +1,27 @@
+{
+  "name": "embedded-vcu-rtos",
+  "version": "1.0.0",
+  "description": "Production-grade Embedded RTOS & Automotive Vehicle Control Unit (VCU) Telematics Simulator",
+  "main": "web_dashboard.py",
+  "scripts": {
+    "install": "pip install -r requirements.txt",
+    "build": "python tools/build.py",
+    "start": "python web_dashboard.py",
+    "test": "python tools/test_runner.py"
+  },
+  "keywords": [
+    "embedded",
+    "rtos",
+    "vcu",
+    "telematics",
+    "automotive",
+    "canbus",
+    "obd2",
+    "c11"
+  ],
+  "author": "Antigravity Engineering",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "cmake": "^3.20.0"
+  }
+}
