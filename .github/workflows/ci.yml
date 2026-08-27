@@ -1,0 +1,44 @@
+name: Embedded VCU RTOS CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Source Code
+      uses: actions/checkout@v4
+
+    - name: Set up Build Tools
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y cmake gcc cloc python3
+
+    - name: Verify LOC Requirement (50k+ LOC)
+      run: |
+        python3 tools/count_loc.py
+
+    - name: Configure CMake
+      run: |
+        mkdir build
+        cd build
+        cmake ..
+
+    - name: Build Libraries & Tests
+      run: |
+        cd build
+        make -j$(nproc)
+
+    - name: Execute 5 Test Cases
+      run: |
+        cd build
+        ./test_hal_peripherals
+        ./test_rtos_scheduler
+        ./test_rtos_ipc
+        ./test_dsp_control
+        ./test_can_obd2_stack
