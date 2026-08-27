@@ -1,0 +1,90 @@
+#ifndef HAL_BASE_H
+#define HAL_BASE_H
+
+#include <stdint.h>
+#include <stddef.h>
+
+int32_t hal_base_init(void);
+int32_t hal_base_deinit(void);
+int32_t hal_base_process_channel_0(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_1(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_2(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_3(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_4(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_5(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_6(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_7(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_8(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_9(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_10(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_11(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_12(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_13(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_14(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_15(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_16(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_17(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_18(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_19(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_20(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_21(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_22(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_23(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_24(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_25(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_26(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_27(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_28(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_29(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_30(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_31(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_32(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_33(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_34(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_35(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_36(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_37(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_38(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_39(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_40(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_41(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_42(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_43(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_44(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_45(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_46(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_47(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_48(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_49(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_50(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_51(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_52(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_53(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_54(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_55(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_56(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_57(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_58(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_59(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_60(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_61(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_62(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_63(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_64(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_65(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_66(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_67(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_68(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_69(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_70(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_71(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_72(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_73(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_74(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_75(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_76(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_77(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_78(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+int32_t hal_base_process_channel_79(uint32_t channel_id, uint32_t config_flags, uint8_t* buffer, uint32_t length);
+
+#endif /* HAL_BASE_H */
