@@ -1,0 +1,7 @@
+*.o
+*.elf
+*.bin
+*.out
+*.exe
+/build/
+/bin/
